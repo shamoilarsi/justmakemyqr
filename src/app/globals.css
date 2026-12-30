@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Room to keep the preview in view while the settings scroll beneath it. */
+@custom-variant tall (@media (min-height: 40rem));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #17153b;
+  --color-soft: #5a5880;
+  --color-line: #d3d5e6;
+  --color-mist: #f0f1f8;
+  --color-panel: #ffffff;
+  --color-good: #0b6b3f;
+  --color-bad: #b3123f;
+  --font-sans: var(--font-body);
+  --font-dots: var(--font-handjet);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+button,
+label:has(input),
+select {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #5b2be0;
+  outline-offset: 2px;
+}
+
+/* The thumb is a finder pattern: a ring, a gap and a solid centre. */
+input[type="range"] {
+  --thumb: linear-gradient(var(--color-ink) 0 0) center / 8px 8px no-repeat,
+    var(--color-panel);
+  appearance: none;
+  height: 20px;
+  width: 100%;
+  background: linear-gradient(var(--color-line) 0 0) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border: 3px solid var(--color-ink);
+  background: var(--thumb);
+}
+
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  height: 20px;
+  width: 20px;
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--thumb);
+}
+
+input[type="color"] {
+  appearance: none;
+  padding: 0;
+  background: none;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }
