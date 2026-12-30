@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Handjet, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const body = Hanken_Grotesk({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Handjet is built from modules, and its ELSH axis changes their shape.
+const handjet = Handjet({
+  variable: "--font-handjet",
   subsets: ["latin"],
+  axes: ["ELGR", "ELSH"],
 });
 
 export const metadata: Metadata = {
-  title: "Styled QR Code Generator",
+  title: "makemyqr: a QR code studio",
   description:
-    "Create beautiful, customizable QR codes with logo integration and styling options. Generate QR codes for URLs, text, and more with advanced customization features.",
+    "Design QR codes with 3D blocks, photo halftones, chrome, neon and custom shapes. Every design is test-scanned as you make it.",
 };
 
 export default function RootLayout({
@@ -25,9 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${body.variable} ${handjet.variable} antialiased`}>
         {children}
       </body>
     </html>
