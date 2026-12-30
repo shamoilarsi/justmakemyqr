@@ -1,4 +1,4 @@
-import { DEFAULT_DESIGN } from "@/constants/design";
+import { DEFAULT_DESIGN, ENABLE_3D } from "@/constants/design";
 import { Look } from "@/constants/looks";
 import { Swatch, SWATCHES } from "@/constants/palettes";
 import {
@@ -68,7 +68,7 @@ export function shuffleDesign(current: Design, random = Math.random): Design {
     options[Math.floor(random() * options.length)];
   const swatch = pick(SWATCHES);
   const isDark = luminance(swatch.paper) < 0.2;
-  const extrude = random() < DEPTH_CHANCE;
+  const extrude = ENABLE_3D && random() < DEPTH_CHANCE;
   return {
     ...DEFAULT_DESIGN,
     ...ownImages(current),

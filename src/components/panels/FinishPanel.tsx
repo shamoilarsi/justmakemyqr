@@ -1,3 +1,4 @@
+import { ENABLE_3D } from "@/constants/design";
 import { Effect, HeightPattern } from "@/types/design";
 import Choice, { ChoiceOption } from "../ui/Choice";
 import ColorField from "../ui/ColorField";
@@ -107,17 +108,19 @@ function BlockSettings({ design, update }: PanelProps) {
   );
 }
 
-export default function DepthPanel({ design, update }: PanelProps) {
+export default function FinishPanel({ design, update }: PanelProps) {
   return (
     <>
-      <Section title="3D blocks" hint="Raise every module into a solid you can turn.">
-        <Toggle
-          label="Build in 3D"
-          checked={design.extrude}
-          onChange={(extrude) => update({ extrude })}
-        />
-        {design.extrude && <BlockSettings design={design} update={update} />}
-      </Section>
+      {ENABLE_3D && (
+        <Section title="3D blocks" hint="Raise every module into a solid you can turn.">
+          <Toggle
+            label="Build in 3D"
+            checked={design.extrude}
+            onChange={(extrude) => update({ extrude })}
+          />
+          {design.extrude && <BlockSettings design={design} update={update} />}
+        </Section>
+      )}
       <Section title="Finish">
         <Choice
           label="Effect"

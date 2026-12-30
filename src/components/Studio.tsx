@@ -9,7 +9,7 @@ import { buildPayload, ContentFields, ContentType } from "@/utils/payload";
 import { applyLook } from "@/utils/restyle";
 import Credits from "./Credits";
 import ColorPanel from "./panels/ColorPanel";
-import DepthPanel from "./panels/DepthPanel";
+import FinishPanel from "./panels/FinishPanel";
 import FramePanel from "./panels/FramePanel";
 import PatternPanel from "./panels/PatternPanel";
 import PicturePanel from "./panels/PicturePanel";
@@ -22,7 +22,7 @@ const PANELS = {
   pattern: PatternPanel,
   color: ColorPanel,
   picture: PicturePanel,
-  depth: DepthPanel,
+  finish: FinishPanel,
   frame: FramePanel,
 };
 

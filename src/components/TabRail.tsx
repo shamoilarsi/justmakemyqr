@@ -1,13 +1,13 @@
 import PixelIcon, { GlyphName } from "./ui/PixelIcon";
 
-export type TabId = "start" | "pattern" | "color" | "picture" | "depth" | "frame";
+export type TabId = "start" | "pattern" | "color" | "picture" | "finish" | "frame";
 
 const TABS: { id: TabId & GlyphName; label: string }[] = [
   { id: "start", label: "Start" },
   { id: "pattern", label: "Pattern" },
   { id: "color", label: "Colour" },
   { id: "picture", label: "Picture" },
-  { id: "depth", label: "3D" },
+  { id: "finish", label: "Finish" },
   { id: "frame", label: "Frame" },
 ];
 

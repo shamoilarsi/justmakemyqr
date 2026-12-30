@@ -17,7 +17,7 @@ const handjet = Handjet({
 export const metadata: Metadata = {
   title: "makemyqr: a QR code studio",
   description:
-    "Design QR codes with 3D blocks, photo halftones, chrome, neon and custom shapes. Every design is test-scanned as you make it.",
+    "Design QR codes with photo halftones, chrome, neon and custom shapes. Every design is test-scanned as you make it.",
 };
 
 export default function RootLayout({

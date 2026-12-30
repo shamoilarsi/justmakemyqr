@@ -1,4 +1,5 @@
 import { Design } from "@/types/design";
+import { ENABLE_3D } from "./design";
 
 export type SceneName = "sunset" | "cat" | "planet";
 
@@ -9,7 +10,7 @@ export interface Look {
   design: Partial<Design>;
 }
 
-export const LOOKS: Look[] = [
+const ALL_LOOKS: Look[] = [
   {
     name: "City blocks",
     design: {
@@ -171,3 +172,7 @@ export const LOOKS: Look[] = [
     design: { ink: "#000000", eyeColor: "#000000", pupilColor: "#000000", margin: 4, cornerRadius: 0 },
   },
 ];
+
+export const LOOKS = ALL_LOOKS.filter(
+  (look) => ENABLE_3D || !look.design.extrude
+);

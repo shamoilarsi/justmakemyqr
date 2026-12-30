@@ -1,5 +1,8 @@
 import { Design } from "@/types/design";
 
+/** Switches 3D blocks on or off everywhere: controls, looks and shuffle. */
+export const ENABLE_3D: boolean = false;
+
 export const DEFAULT_DESIGN: Design = {
   ecLevel: "Q",
   margin: 3,
