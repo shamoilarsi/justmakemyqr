@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Design } from "@/types/design";
 import { createMatrix } from "@/utils/matrix";
 import { renderSvg } from "@/utils/render";
@@ -39,20 +39,19 @@ export function useShuffle(
   onFound: (design: Design) => void
 ) {
   const [isShuffling, setIsShuffling] = useState(false);
-  const [hasFailed, setHasFailed] = useState(false);
-
-  // The message is out of date as soon as something changes.
-  useEffect(() => setHasFailed(false), [design, text]);
+  // What the last failed shuffle started from, so any change clears the message.
+  const [failedOn, setFailedOn] = useState<{ design: Design; text: string }>();
+  const hasFailed = failedOn?.design === design && failedOn.text === text;
 
   const shuffle = async () => {
     setIsShuffling(true);
     try {
       const found = await findScannable(design, text);
-      setHasFailed(!found);
       if (found) onFound(found);
+      else setFailedOn({ design, text });
     } catch (error) {
       console.error("Shuffle failed", error);
-      setHasFailed(true);
+      setFailedOn({ design, text });
     } finally {
       setIsShuffling(false);
     }

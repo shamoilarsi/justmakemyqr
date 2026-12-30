@@ -65,7 +65,7 @@ const FILTERS: Record<
   stamp: (s, design) => `
     <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="3" seed="${design.seed % 100}" result="grain"/>
     <feDisplacementMap in="SourceGraphic" in2="grain" scale="${0.35 * s}" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-    <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 0 0 ${7.6 - 1.5 * s}" result="holes"/>
+    <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -9 0 0 ${8.9 - 2.8 * s}" result="holes"/>
     <feComposite in="rough" in2="holes" operator="in"/>`,
 
   sticker: (s, design) => `

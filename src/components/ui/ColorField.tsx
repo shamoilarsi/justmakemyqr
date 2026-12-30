@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const HEX = /^#[\da-f]{6}$/i;
 
@@ -11,9 +11,8 @@ export default function ColorField({
   value: string;
   onChange: (value: string) => void;
 }) {
-  // Keeps half-typed codes in the box without passing them to the renderer.
-  const [draft, setDraft] = useState(value);
-  useEffect(() => setDraft(value), [value]);
+  // Holds a half-typed code; null shows the real value.
+  const [draft, setDraft] = useState<string | null>(null);
 
   return (
     <div>
@@ -29,14 +28,16 @@ export default function ColorField({
         <input
           type="text"
           aria-label={`${label} hex code`}
-          value={draft}
+          value={draft ?? value}
           spellCheck={false}
           maxLength={7}
           onChange={(event) => {
-            setDraft(event.target.value);
-            if (HEX.test(event.target.value)) onChange(event.target.value);
+            const text = event.target.value;
+            const isComplete = HEX.test(text);
+            setDraft(isComplete ? null : text);
+            if (isComplete) onChange(text);
           }}
-          onBlur={() => setDraft(value)}
+          onBlur={() => setDraft(null)}
           className="w-full min-w-0 px-2 text-sm uppercase tabular-nums outline-none"
         />
       </div>

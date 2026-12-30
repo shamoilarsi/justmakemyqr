@@ -9,16 +9,20 @@ export function useScanTest(
   text: string,
   surface: string
 ) {
-  const [report, setReport] = useState<ScanReport | null>(null);
+  const [tested, setTested] = useState<{
+    image: HTMLImageElement;
+    text: string;
+    surface: string;
+    report: ScanReport;
+  } | null>(null);
 
   useEffect(() => {
-    setReport(null);
     if (!image) return;
     let isCurrent = true;
     const timer = setTimeout(async () => {
       try {
-        const result = await testImage(image, text, surface);
-        if (isCurrent) setReport(result);
+        const report = await testImage(image, text, surface);
+        if (isCurrent) setTested({ image, text, surface, report });
       } catch (error) {
         console.error("Scan test failed", error);
       }
@@ -29,5 +33,10 @@ export function useScanTest(
     };
   }, [image, text, surface]);
 
-  return report;
+  // A report on anything but the current code is out of date.
+  const isFresh =
+    tested?.image === image &&
+    tested?.text === text &&
+    tested?.surface === surface;
+  return isFresh && tested ? tested.report : null;
 }
