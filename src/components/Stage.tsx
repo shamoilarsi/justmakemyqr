@@ -1,5 +1,6 @@
 import { useQrPreview } from "@/hooks/useQrPreview";
 import { useScanTest } from "@/hooks/useScanTest";
+import { useShuffle } from "@/hooks/useShuffle";
 import { Design } from "@/types/design";
 import { scanAdvice } from "@/utils/advice";
 import { stageColor } from "@/utils/stage";
@@ -17,7 +18,6 @@ interface StageProps {
   canRedo: boolean;
   onUndo: () => void;
   onRedo: () => void;
-  onShuffle: () => void;
   onChange: (patch: Partial<Design>) => void;
 }
 
@@ -51,6 +51,8 @@ export default function Stage(props: StageProps) {
   const { text, isSample, design, onChange } = props;
   const { image, matrix, isTooLong } = useQrPreview(text, design);
   const report = useScanTest(image, text, design.paper);
+  const { shuffle, isShuffling, hasFailed } = useShuffle(design, text, onChange);
+  const advice = scanAdvice(design, text);
 
   return (
     <main
@@ -60,8 +62,14 @@ export default function Stage(props: StageProps) {
       <div className="flex justify-end gap-2 p-2.5 lg:p-5">
         <ToolButton icon="undo" label="Undo" disabled={!props.canUndo} onClick={props.onUndo} />
         <ToolButton icon="undo" label="Redo" flip disabled={!props.canRedo} onClick={props.onRedo} />
-        <ToolButton icon="shuffle" label="Shuffle" onClick={props.onShuffle} />
+        <ToolButton icon="shuffle" label="Shuffle" disabled={isShuffling || isTooLong} onClick={shuffle} />
       </div>
+      {hasFailed && !isShuffling && (
+        <p role="alert" className="mx-2.5 mb-2 self-end rounded-md bg-panel px-3 py-2 text-sm lg:mx-5">
+          No shuffled design scanned, so yours is unchanged. Try shorter content
+          or a smaller logo.
+        </p>
+      )}
 
       <div className="relative mx-4 min-h-0 flex-1 lg:mx-10">
         {isTooLong ? (
@@ -86,10 +94,16 @@ export default function Stage(props: StageProps) {
           </p>
         ) : (
           !isTooLong && (
-            <ScanReport report={report} advice={scanAdvice(design, text)} />
+            <ScanReport report={report} advice={advice} />
           )
         )}
-        <ExportBar matrix={matrix} design={design} disabled={isSample || isTooLong} />
+        <ExportBar
+          matrix={matrix}
+          design={design}
+          text={text}
+          advice={advice}
+          disabled={isSample || isTooLong}
+        />
       </div>
     </main>
   );

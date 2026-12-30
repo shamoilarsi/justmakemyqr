@@ -16,6 +16,18 @@ export async function loadImage(src: string): Promise<HTMLImageElement> {
   return image;
 }
 
+export const svgBlob = (svg: string) =>
+  new Blob([svg], { type: "image/svg+xml" });
+
+export async function svgToImage(svg: string): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(svgBlob(svg));
+  try {
+    return await loadImage(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 export function createCanvas(width: number, height: number) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(width));

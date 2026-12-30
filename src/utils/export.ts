@@ -1,27 +1,19 @@
-import { createCanvas, loadImage } from "./images";
+import { createCanvas, svgToImage } from "./images";
 
 export const EXPORT_SIZES = [512, 1024, 2048, 4096];
 export const DEFAULT_EXPORT_SIZE = 2048;
 const FILE_NAME = "qr-code";
 
-export const svgBlob = (svg: string) =>
-  new Blob([svg], { type: "image/svg+xml" });
-
 export async function svgToPng(svg: string): Promise<Blob> {
-  const url = URL.createObjectURL(svgBlob(svg));
-  try {
-    const image = await loadImage(url);
-    const { canvas, context } = createCanvas(image.naturalWidth, image.naturalHeight);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    return await new Promise((resolve, reject) =>
-      canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("The image is too large."))),
-        "image/png"
-      )
-    );
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  const image = await svgToImage(svg);
+  const { canvas, context } = createCanvas(image.naturalWidth, image.naturalHeight);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("The image is too large."))),
+      "image/png"
+    )
+  );
 }
 
 export function download(blob: Blob, extension: "png" | "svg") {
@@ -35,5 +27,8 @@ export function download(blob: Blob, extension: "png" | "svg") {
 }
 
 /** Takes a promise because Safari only allows copying inside the click itself. */
-export const copyPng = (png: Promise<Blob>) =>
-  navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+export function copyPng(png: Promise<Blob>): Promise<void> {
+  // If the browser refuses early, nothing else is left to handle a rejection.
+  png.catch(() => {});
+  return navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+}

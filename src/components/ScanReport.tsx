@@ -1,5 +1,5 @@
-import { ScanReport as Report } from "@/hooks/useScanTest";
 import { SCAN_CONDITIONS } from "@/utils/scan";
+import { countPasses, ScanReport as Report } from "@/utils/scanTest";
 import PixelIcon from "./ui/PixelIcon";
 
 interface ScanReportProps {
@@ -9,7 +9,7 @@ interface ScanReportProps {
 }
 
 export default function ScanReport({ report, advice }: ScanReportProps) {
-  const passes = report ? Object.values(report).filter(Boolean).length : 0;
+  const passes = report ? countPasses(report) : 0;
   const total = SCAN_CONDITIONS.length;
   const summary = !report
     ? "Testing…"

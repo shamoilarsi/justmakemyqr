@@ -1,8 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Design } from "@/types/design";
 import { createMatrix, QrMatrix } from "@/utils/matrix";
-import { loadImage } from "@/utils/images";
-import { svgBlob } from "@/utils/export";
+import { svgToImage } from "@/utils/images";
 import { renderSvg } from "@/utils/render";
 
 const PREVIEW_WIDTH = 1200;
@@ -23,15 +22,11 @@ export function useQrPreview(text: string, design: Design) {
   useEffect(() => {
     if (!matrix) return;
     let isCurrent = true;
-    const url = URL.createObjectURL(
-      svgBlob(renderSvg(matrix, latest, PREVIEW_WIDTH))
-    );
-    loadImage(url)
+    svgToImage(renderSvg(matrix, latest, PREVIEW_WIDTH))
       .then((loaded) => {
         if (isCurrent) setImage(loaded);
       })
-      .catch((error) => console.error("Preview failed to draw", error))
-      .finally(() => URL.revokeObjectURL(url));
+      .catch((error) => console.error("Preview failed to draw", error));
     return () => {
       isCurrent = false;
     };

@@ -6,7 +6,7 @@ import { Look } from "@/constants/looks";
 import { useDesign } from "@/hooks/useDesign";
 import { loadScene } from "@/utils/images";
 import { buildPayload, ContentFields, ContentType } from "@/utils/payload";
-import { applyLook, shuffleDesign } from "@/utils/restyle";
+import { applyLook } from "@/utils/restyle";
 import Credits from "./Credits";
 import ColorPanel from "./panels/ColorPanel";
 import DepthPanel from "./panels/DepthPanel";
@@ -50,7 +50,6 @@ export default function Studio() {
         canRedo={canRedo}
         onUndo={undo}
         onRedo={redo}
-        onShuffle={() => update(shuffleDesign(design))}
         onChange={update}
       />
       <div className="flex flex-col bg-panel lg:flex-row">

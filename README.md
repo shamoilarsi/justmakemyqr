@@ -5,7 +5,7 @@ A QR code studio for codes people want to look at. Turn a link, Wi-Fi login or c
 ## What it does
 
 - **Content**: links, text, Wi-Fi, contacts, email, calls, SMS, WhatsApp, places and events
-- **Looks**: 19 starting points, plus a shuffle button that sticks to scannable combinations
+- **Looks**: 19 starting points, plus a shuffle button that only shows designs it could scan
 - **Pattern**: 15 module shapes (fluid, bricks, circuit, hearts and so on), 7 eye frames, 8 eye centres, square or round outline
 - **Colour**: solid, linear, radial or mixed fills, separate eye colours, gradient or transparent backgrounds
 - **Picture**: put a photo behind the code, dither it into a halftone, or colour the modules with it; add a logo or an emoji
@@ -41,7 +41,7 @@ yarn dev
 3. `index.ts` draws the pieces flat, or `extrude.ts` projects them as 3D solids
 4. `effects.ts` adds the finish as an SVG filter, and `frame.ts` adds the caption
 
-The preview, PNG and SVG all come from that string, so they match. [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) then reads the preview back at three simulated conditions: up close, from afar and in low light.
+The preview, PNG and SVG all come from that string, so they match. [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) then reads the preview back at three simulated conditions: up close, from afar and in low light. The same test runs on the exact file being exported, and asks before saving one that fails everywhere.
 
 To add a look, add an entry to `src/constants/looks.ts` and run `yarn test`.
 
